@@ -114,6 +114,7 @@ body.kb .tabs,body.kb .bar,body.kb .undo{display:none!important}body.kb .wrap{pa
 #kbv{position:fixed;left:0;right:0;top:0;z-index:50;background:#2B2F7E;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:none;box-shadow:0 4px 14px #0004}
 #kbv small{display:block;font-size:14px;opacity:.85;font-weight:700}#kbv b{display:block;font-size:40px;line-height:1.1;font-weight:900;min-height:44px}
 body.kb #kbv{display:block}
+.ind h4{margin:16px 2px 8px;font-size:12px;font-weight:800;color:#5B6B7C;letter-spacing:.5px}.ib{display:flex;align-items:center;gap:14px;background:var(--panel);border-radius:16px;padding:14px;box-shadow:0 4px 16px #0F2A4418}.ib b{display:block;font-size:15px;margin:2px 0}.ih{font-size:11.5px;font-weight:800;color:#7A8899}.is{font-size:13px;color:#5B6B7C;font-weight:600}.i2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ic{border-radius:12px;padding:12px;text-align:center}.ic b{font-size:26px;display:block}.ic small{display:block;font-size:11.5px;font-weight:700;color:#5B6B7C}.i3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ig{border:2px solid;border-radius:12px;padding:10px 6px;text-align:center}.ig span{width:30px;height:30px;border-radius:9px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}.ig b{font-size:20px;display:block}.ig small{font-size:10.5px;color:#5B6B7C;font-weight:600}.il{font-size:11.5px;color:#5B6B7C;font-weight:600;margin-top:8px;text-align:center}
 </style>
 </head>
 <body>
@@ -184,7 +185,7 @@ body.kb #kbv{display:block}
   </form>
 
   <section class="card mini hide" id="miniD"><span id="miniTxt"></span><button type="button" id="verRes">Ver resumen ›</button></section>
-  <section class="card list" id="listCard"><div class="fr hide" id="frBox">📅 Fecha <input class="in" type="date" id="fechaR"></div><div class="rs hide" id="rsBox"><button type="button" data-r="pesos">⚖️ Bandejas</button><button type="button" data-r="descarte">🗑️ Descarte</button></div>
+  <section class="card list" id="listCard"><div class="fr hide" id="frBox">📅 Fecha <input class="in" type="date" id="fechaR"></div><div class="rs hide" id="rsBox"><button type="button" data-r="pesos">⚖️ Bandejas</button><button type="button" data-r="descarte">🗑️ Descarte</button><button type="button" data-r="ind">📊 Indicador</button></div>
     <h2>Hoy <span id="cnt"></span></h2>
     <div class="sum" id="sum"></div>
     <div id="list"></div>
@@ -252,7 +253,7 @@ function setTab(t){TABA=t;ls('tab',t);$('tabs').querySelectorAll('.tab').forEach
   $('form').classList.toggle('hide',t!=='pesos');$('formD').classList.toggle('hidden',t!=='descarte');$('formD').classList.toggle('hide',t!=='descarte');
   $('bar').classList.toggle('hide',t==='resumen'||t==='home');$('home').classList.toggle('hide',t!=='home');$('back').classList.toggle('hide',t==='home');$('backT').textContent={pesos:'⚖️ Pesos de bandejas',descarte:'🗑️ Recepción de descarte',resumen:'📊 Resumen'}[t]||'';$('listCard').classList.toggle('hide',t!=='resumen');$('rsBox').classList.toggle('hide',t!=='resumen');$('frBox').classList.toggle('hide',t!=='resumen');$('miniD').classList.add('hide');$('btnRef').parentElement.classList.toggle('hide',t!=='resumen');
   $('btnSave').textContent=t==='descarte'?'Guardar descarte':'Guardar';$('btnSave').classList.toggle('d',t==='descarte');clearErr();renderList();scrollTo(0,0)}
-$('back').onclick=()=>setTab('home');$('home').onclick=e=>{const b=e.target.closest('.ht');if(b)setTab(b.dataset.go)};let RS=ls('rs')==='descarte'?'descarte':'pesos';$('rsBox').onclick=e=>{const b=e.target.closest('button');if(b){RS=b.dataset.r;ls('rs',RS);renderList()}};$('verRes').onclick=()=>setTab('resumen');
+$('back').onclick=()=>setTab('home');$('home').onclick=e=>{const b=e.target.closest('.ht');if(b)setTab(b.dataset.go)};let RS=['descarte','ind'].includes(ls('rs'))?ls('rs'):'pesos';$('rsBox').onclick=e=>{const b=e.target.closest('button');if(b){RS=b.dataset.r;ls('rs',RS);renderList()}};$('verRes').onclick=()=>setTab('resumen');
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.t)};
 $('acopio').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.acopio=b.dataset.v;ls('acopio',S.acopio);press($('acopio'),S.acopio);
   const c=ls('cant:'+S.acopio);if(c)$('cant').value=c;renderModulos();clearErr();preview()};
@@ -362,6 +363,8 @@ const GUIAS={};async function cargaGuias(f){GUIAS[f]=null;try{const k='sb_publis
 function renderList(){
   const enHoja=new Set(registros.filter(x=>x.id).map(x=>x.id));
   const MODO=TABA==='resumen'?RS:TABA;$('rsBox').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===RS)));
+  if(MODO==='ind'){const f=$('fechaR').value||today();indicador(f);return}
+  $('sum').className='sum';
   if(MODO==='descarte'){
     const f=(TABA==='resumen'?$('fechaR').value:$('fechaD').value)||today();
     const all=sinRepetidos([...registros.filter(r=>esD(r)&&r.fecha===f).map(r=>({...r,p:false})),...cola.filter(r=>esD(r)&&r.fecha===f&&!enHoja.has(r.id)).map(r=>({...r,p:true}))]);
@@ -382,6 +385,27 @@ function renderList(){
   $('list').innerHTML=all.length?all.slice().reverse().slice(0,40).map(r=>{const t=r.tipo in JARRAS?r.tipo:'Normal';const p=+r.kg/esperado(+r.cantidad,t)*100;
     return`<div class="reg"><div class="g">${esc(r.grupo)}</div><div>${esc(r.modulo)} · ${esc(r.variedad)}<small>${esc(String(r.acopio).replace('VALLE AZUL','VA'))} · ${esc(r.tipo)} · ${esc(r.cantidad)} band. · <span style="color:var(--${nivel(p)==='ok'?'leaf':nivel(p)==='hi'?'warn':'red'})">${isFinite(p)?p.toFixed(1)+'%':''}</span>${r.p?' · <span class="pend">enviando…</span>':''}</small></div><div class="kg">${Number(r.kg).toFixed(3)}<small> kg</small>${r.id?`<br><button type="button" class="del" data-del="${esc(r.id)}">🗑 Eliminar</button>`:''}</div></div>`}).join(''):'<div class="empty">Aún no hay registros este día.</div>';
 }
+
+/* ---------- indicador ---------- */
+const GCOL={A:'#1B5E8C',B:'#7E4CC2',C:'#E8A23A',D:'#1E9E5A',E:'#D2412C',F:'#0E8A8A'};
+function indicador(f){const enHoja=new Set(registros.filter(x=>x.id).map(x=>x.id));
+ const all=sinRepetidos([...registros.filter(r=>!esD(r)&&r.fecha===f),...cola.filter(r=>!esD(r)&&r.fecha===f&&!enHoja.has(r.id))]).map(r=>{const t=r.tipo in JARRAS?r.tipo:'Normal',c=+r.cantidad||0,kg=+r.kg||0;return{...r,t,c,kg,e:esperado(c,t)}}).filter(r=>r.c>0&&r.e>0);
+ const d=new Date(f+'T12:00:00'),DL=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],wk=(()=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)})();
+ $('cnt').textContent=fmt(f)+' · indicador de pesos';$('list').innerHTML='';$('sum').className='';
+ if(!all.length){$('sum').innerHTML='<div class="empty">Aún no hay registros de bandejas este día.</div>';$('miniTxt').textContent='';return}
+ const agg=L=>{const c=L.reduce((a,r)=>a+r.c,0),kg=L.reduce((a,r)=>a+r.kg,0),e=L.reduce((a,r)=>a+r.e,0),jr=L.reduce((a,r)=>a+r.c*JARRAS[r.t],0),jk=(kg-c*TARA)/jr;return{c,kg,e,p:kg/e*100,jk,b:(kg-c*TARA)/c}};
+ const ok=p=>p>=98,col=p=>ok(p)?'#1E7B3C':'#C62828',bg=p=>ok(p)?'#E8F5EC':'#FDECEC',bd=p=>ok(p)?'#CFE8D7':'#F3B9B9';
+ const T=agg(all),by=k=>{const o={};all.forEach(r=>(o[k(r)]=o[k(r)]||[]).push(r));return o};
+ const G=by(r=>String(r.grupo||'?')),TP=by(r=>r.t),AC=by(r=>String(r.acopio||'').replace('VALLE AZUL ','Valle ').replace('DUNA AZUL','Duna')+' · '+r.modulo+' · '+String(r.variedad||''));
+ const malos=Object.values(G).filter(L=>!ok(agg(L).p)).length,pc=Math.min(100,T.p);
+ $('miniTxt').textContent=`Hoy: ${all.length} registros · ${T.c} bandejas · ${T.p.toFixed(1)} %`;
+ const tipoC=t=>{const L=TP[t];if(!L)return'';const a=agg(L),tb=JARRAS[t]*JARRA;return`<div class="ic" style="background:${bg(a.p)}"><small style="color:${col(a.p)}">${t==='Humeda'?'HÚMEDA':'NORMAL'} · ${a.c} bandejas</small><b style="color:${col(a.p)}">${a.p.toFixed(0)} %</b><small>Jarra ${a.jk.toFixed(2)} de ${JARRA.toFixed(2)} kg</small><small>Bandeja ${a.b.toFixed(2)} de ${tb.toFixed(2)} kg</small></div>`};
+ $('sum').innerHTML=`<div class="ind">
+ <div class="ib"><svg viewBox="0 0 120 120" width="104"><circle cx="60" cy="60" r="48" fill="none" stroke="#EEF1F5" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="${ok(T.p)?'#2E9E4F':'#D9454A'}" stroke-width="14" stroke-dasharray="${(pc/100*301.6).toFixed(1)} 302" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="64" text-anchor="middle" font-size="25" font-weight="900" fill="#0F2A44">${T.p.toFixed(0)}%</text><text x="60" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7A8899">CUMPLIMIENTO</text></svg>
+ <div><small class="ih">${DL[d.getDay()]} ${fmt(f)} · Semana ${wk}</small><b style="color:${col(T.p)}">${ok(T.p)?'✔ Peso dentro de lo esperado':'✖ Peso por debajo de lo esperado'}</b><div class="is">${T.c} bandejas · ${T.jk.toFixed(2)} kg por jarra<br>${malos?malos+' grupo'+(malos>1?'s':'')+' con bajo peso':'Todos los grupos cumplen'}</div></div></div>
+ <h4>POR TIPO DE BANDEJA</h4><div class="i2">${tipoC('Normal')}${tipoC('Humeda')}</div>
+ <h4>POR GRUPO</h4><div class="i3">${Object.keys(G).sort().map(k=>{const a=agg(G[k]),ts=[...new Set(G[k].map(r=>r.t==='Humeda'?'Húmeda':'Normal'))].join('/');return`<div class="ig" style="border-color:${bd(a.p)};background:${ok(a.p)?'#F4FBF6':'#FFF6F6'}"><span style="background:${GCOL[k]||'#123A5C'}">${esc(k)}</span><b style="color:${col(a.p)}">${a.p.toFixed(0)} %</b><small>${a.jk.toFixed(2)} kg/jarra<br>${ts} · ${a.c} b.</small></div>`}).join('')}</div><div class="il">🟢 cumple (98 % o más) · 🔴 bajo peso</div>
+ <h4>POR ACOPIO · MÓDULO · VARIEDAD</h4><div class="i2">${Object.keys(AC).sort().map(k=>{const a=agg(AC[k]);return`<div class="ic" style="background:${bg(a.p)}"><small style="color:${col(a.p)}">${esc(k)}</small><b style="color:${col(a.p)}">${a.p.toFixed(0)} %</b><small>${a.jk.toFixed(2)} kg/jarra · ${a.c} b.</small></div>`}).join('')}</div></div>`}
 $('fecha').onchange=renderList;
 /* ---------- deshacer ---------- */
 let undoRec=null,undoTimer=null;
