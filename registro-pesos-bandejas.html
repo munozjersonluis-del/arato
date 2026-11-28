@@ -472,7 +472,7 @@ $('jabas').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 (()=>{const lab=el=>{const l=document.querySelector('label[for="'+el.id+'"]');return l?l.textContent.replace(/\(opcional\)/,'').trim():''};
 const pinta=()=>{const el=document.activeElement;if(!el||el.tagName!=='INPUT'||el.type==='date')return;$('kbvL').textContent=lab(el);$('kbvV').textContent=el.value||(el.placeholder&&el.placeholder!=='0'?el.placeholder:'—')};
 document.addEventListener('focusin',e=>{const el=e.target;if(el.tagName!=='INPUT'||el.type==='date')return;document.body.classList.add('kb');pinta();});
-document.addEventListener('input',pinta);const vv2=window.visualViewport;if(vv2){const pos=()=>{$('kbv').style.transform='translateY('+Math.max(0,vv2.offsetTop)+'px)'};vv2.addEventListener('resize',pos);vv2.addEventListener('scroll',pos)}
+document.addEventListener('input',pinta);const vv2=window.visualViewport;if(vv2){const pos=()=>{$('kbv').style.transform='translateY('+Math.max(0,vv2.offsetTop)+'px)'};let hMax=vv2.height;vv2.addEventListener('resize',()=>{pos();hMax=Math.max(hMax,vv2.height);if(document.body.classList.contains('kb')&&vv2.height>hMax*0.85){document.body.classList.remove('kb');const a=document.activeElement;if(a&&a.blur)a.blur()}});vv2.addEventListener('scroll',pos)}
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||a.tagName!=='INPUT'||a.type==='date')document.body.classList.remove('kb')},150));})();
 </script>
 <div id="kbv"><small id="kbvL"></small><b id="kbvV"></b></div>
