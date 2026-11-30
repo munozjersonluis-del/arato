@@ -152,7 +152,7 @@ function sbInit(onLoad,onFilter){window._onF=onFilter;window._onL=onLoad;const s
   if(b.dataset.r){FX.fu=FX.mod=FX.vr=FX.pl='';FX.grp=new Set(['A','B','C','D','E','F']);FX.cal=new Set(['EXPORTABLE','DESCARTE','NACIONAL']);onFilter();return}
   const k=b.dataset.k,v=b.dataset.v;if(!k)return;
   if(k==='vista'){FX.vista=v;onLoad();return}if(k==='dv'){FX.dv=v;onFilter();return}if(k==='mes'){FX.mes=v;onLoad();return}
-  if(k==='sem'){if(FX.vista==='s'&&HOJA===3){const w=nsem(v);HSEL.w.has(w)?HSEL.w.delete(w):HSEL.w.add(w);hist();return}FX.sem=new Set([v]);onLoad();return}const S=FX[k];if(S.has(v)){if(S.size>1)S.delete(v)}else S.add(v);onFilter()};
+  if(k==='sem'){if(FX.vista==='s'&&HOJA===3){const w=nsem(v);HSEL.w.has(w)?HSEL.w.delete(w):HSEL.w.add(w);hist();return}FX.sem=new Set([v]);onLoad();return}if(k==='grp'){xf('grp',v);return}const S=FX[k];if(S.has(v)){if(S.size>1)S.delete(v)}else S.add(v);onFilter()};
  sb.onchange=e=>{const k=e.target.dataset.s;if(!k)return;FX[k]=e.target.value;if(k==='dia')onLoad();else onFilter()};
  $('sbt').onclick=()=>sb.classList.add('op')}
 const okG=r=>FX.grp.has(gr2(r.grupo))&&(!FX.fu||up2(r.fundo)===FX.fu)&&(!FX.mod||up2(r.modulo)===FX.mod)&&(!FX.vr||up2(r.variedad)===FX.vr);
