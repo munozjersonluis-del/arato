@@ -98,7 +98,7 @@ td.cT select,td.cD select{text-align:center!important}
 .gc,.tb{border:1px solid #C6C6C6!important}.gt{color:#222!important}.tb th{background:#F3F3F3!important;color:#222!important}.tb .dh td{background:#E6E6E6!important;color:#222!important}
 .foot button{border-radius:0;background:#217346}
 .gt2.rd td{padding:5px 6px}.gt2.rd td.rt{font-size:16px;font-weight:700;color:#222}.gt2.rd td.rs{color:#9C0006;background:#FFF2F2}.gt2.rd select{min-width:0!important;border:0!important;background:transparent!important;color:#222!important;font-weight:400!important;font-size:12.5px!important}.gt2.rd td.cT,.gt2.rd td.cD{text-align:center}.gt2 select{appearance:auto!important;-webkit-appearance:menulist!important;cursor:pointer;background-image:none}
-.gt2 td:has(select){position:relative}.gt2 td:has(select):hover{outline:2px solid #217346;outline-offset:-2px}</style></head><body>
+.gt2 td:has(select){position:relative}.gt2 td:has(select):hover{outline:2px solid #217346;outline-offset:-2px}.gt2.rd tr.zA td:not(.xr):not(.cT):not(.cD){background:#E2EFDA}.gt2.rd tr.zB td:not(.xr):not(.cT):not(.cD){background:#DDEBF7}</style></head><body>
 <header><div><b>Rotativo Estibas</b><br><small id=sem></small></div><span id=st>…</span></header>
 <div class=xrib><span class=on>Archivo</span><span>Inicio</span><span>Insertar</span><span>Diseño de página</span><span>Fórmulas</span><span>Datos</span><span>Revisar</span><span>Vista</span></div><div class=xfx><span class=nb2>A1</span><span class=fx>fx</span><span class=fv id=xfv>Rotativo de descanso · verde = trabaja · rojo = descansa</span></div><div class=wrap>
 <div class=tabs><button id=tA class=on>Armar</button><button id=tP>Programa</button><button id=tG>Por grupo</button><button id=tR>Por día</button></div>
@@ -173,12 +173,11 @@ function render(){aplicaU();const p=S.plan;$("sem").textContent="Semana "+semana
  const ap=AP.map(([g,t,z,fn])=>{const pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"",q=quien(g);return `<tr><td><b>${t}</b></td><td>${pl}</td><td>${ch}</td><td>${[0,...(NEED(g)>1?[1]:[])].map(k=>est(q[k],g)).join(" ")}</td><td>${q.map(x=>CEL[x.n]||"—").join(" / ")}</td></tr>`}).join("");
  const des=BASE.filter(([,n])=>p[n][pdia]==="D").map(([,n])=>n);
  {const UL=[...["A","B","C","D","E","F"].map(L=>["Kia "+L,"Unidad "+L,FUN[L][0]]),["Bandejero 2","Camión bandejas","Valle Azul 1"],["Bandejero 1","Kia bandejas","Valle Azul 3"],["Lavadero","Lavadero","Entre fundos"],["Retén 1","Retén 1","Duna Azul"],["Retén 2","Retén 2","Duna Azul"]];let nro=0;
- const filas=UL.map(([g,nm,zn])=>{const q=quien(g),ns=NEED(g),pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"";return [...Array(ns)].map((_,k)=>{nro++;return `<tr><td class=xr>${nro+3}</td><td>${nro}</td><td>${k?"":nm}</td><td>${k?"":pl}</td><td>${k?"":ch}</td><td>${est(q[k],g)}</td><td>${q[k]?CEL[q[k].n]||"":""}</td><td class="${q[k]?"cT":"cD"}">${q[k]?"Asignado":"Falta"}</td></tr>`}).join("")}).join("");
+ const filas=UL.map(([g,nm,zn],ui)=>{const q=quien(g),ns=NEED(g),pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"";return [...Array(ns)].map((_,k)=>{nro++;return `<tr class="${ui%2?"zA":"zB"}"><td class=xr>${nro+2}</td><td>${nro}</td><td>${k?"":nm}</td><td>${k?"":pl}</td><td>${k?"":ch}</td><td>${est(q[k],g)}</td><td>${q[k]?CEL[q[k].n]||"":""}</td><td class="${q[k]?"cT":"cD"}">${q[k]?"Asignado":"Falta"}</td></tr>`}).join("")}).join("");
  $("vP").innerHTML=`<div class=days>${DIAS.map((d,i)=>`<button class="${i===pdia?"on":""}" data-pd=${i}>${d}</button>`).join("")}</div>
  <div class=gw><table class="gt2 rd"><tr class=xl><th class=xr></th>${"ABCDEFG".split("").map(c=>`<th>${c}</th>`).join("")}</tr>
  <tr><td class=xr>1</td><td colspan=7 class=rt>Rol diario de estibas — ${DLn[pdia].charAt(0)+DLn[pdia].slice(1).toLowerCase()} ${fecha}</td></tr>
- <tr><td class=xr>2</td><td colspan=7 class=rs>Descansan hoy: ${des.join(", ")||"nadie"} &nbsp;|&nbsp; Unidades sin salir: ${PLACAS.filter(x=>![...UNIDADES].some(u=>PLD(u,pdia)===x)).join(", ")||"ninguna"}</td></tr>
- <tr><td class=xr>3</td><th>N°</th><th>Unidad</th><th>Placa</th><th>Conductor</th><th>Estiba</th><th>Celular</th><th>Estado</th></tr>${filas}</table></div>`;}}
+ <tr><td class=xr>2</td><th>N°</th><th>Unidad</th><th>Placa</th><th>Conductor</th><th>Estiba</th><th>Celular</th><th>Estado</th></tr>${filas}</table></div>`;}}
  const DL=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
  $("vG").innerHTML=UNIDADES.map(g=>`<div class=gc><div class=gt>${g}</div>`+DIAS.map((d,i)=>{const k=calc(i);
   const van=BASE.filter(([u,n])=>(u===g&&p[n][i]==="T")||p[n][i]===g).map(([u,n])=>u===g?`<span class=w1>${n}</span>`:`<span class=w2>${n}<small> por ${k.porQ[n]||"?"}</small></span>`);
