@@ -1,5 +1,5 @@
 <!doctype html><html lang=es><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel=manifest href="rotativo.webmanifest"><meta name=theme-color content="#123A5C"><link rel=icon href="rotativo-icon-192.png"><link rel=apple-touch-icon href="rotativo-icon-192.png">
+<link rel=manifest href="rotativo.webmanifest"><meta name=theme-color content="#217346"><link rel=icon href="rotativo-icon-192.png"><link rel=apple-touch-icon href="rotativo-icon-192.png">
 <title>Rotativo Estibas</title>
 <style>
 :root{--bg:#F4F6F9;--card:#fff;--tx:#123A5C;--mu:#6B7C8F;--bd:#DCE3EB;--pri:#1B4F7A;--red:#D9454A;--grn:#1E8E52;--blu:#DCEBFA;--yel:#FFF3D1;--yt:#8A6200}
@@ -51,11 +51,58 @@ td.cD select{background:#D9454A;color:#fff}td.cT{color:var(--grn)}td.cU select{b
 .pmeta{display:flex;justify-content:space-between;background:#EAF0F6;padding:8px 14px;font-weight:700;font-size:13px}.pmeta b{margin-left:8px}
 .psec{background:#0E2A40;color:#fff;font-weight:800;padding:6px 12px;font-size:14px;margin-top:6px}
 .ptb{width:100%;border-collapse:collapse;font-size:12px}.ptb th{background:#1B5E7A;color:#fff;padding:6px;font-size:11px}.ptb td{border-bottom:1px solid #D5DEE8;padding:6px;text-align:center;font-weight:600}
-.ptb td small{display:block;color:#2E86C1;font-size:10px;font-weight:800}td.gL{color:#fff;font-weight:900;font-size:18px}td.pr{font-weight:800}.lst{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}@media(max-width:700px){.lst{grid-template-columns:1fr}}.lst>div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}</style></head><body>
-<header><div><b>🔄 Rotativo de descanso</b><br><small id=sem></small></div><span id=st>…</span></header>
-<div class=wrap>
-<div class=tabs><button id=tA class=on>✏️ Armar</button><button id=tP>🚚 Programa</button><button id=tG>👥 Por grupo</button><button id=tR>📋 Por día</button></div>
-<div id=vA><div id=alerts></div><div class=lst><div><div class=sec style="margin-top:0">✅ Ya tienen su descanso <span id=nya></span></div><div class=chips id=ya2></div></div><div><div class=sec style="margin-top:0">⏳ Faltan descansar <span id=nfa></span></div><div class=chips id=fa2></div></div></div><div class=gw id=grid></div><div id=per></div></div>
+.ptb td small{display:block;color:#2E86C1;font-size:10px;font-weight:800}td.gL{color:#fff;font-weight:900;font-size:18px}td.pr{font-weight:800}.lst[hidden]{display:none!important}.lst{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}@media(max-width:700px){.lst{grid-template-columns:1fr}}.lst>div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+/* ===== estilo Excel ===== */
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#E6E6E6;padding-bottom:46px}
+header{background:#217346;padding:8px 14px}header b{font-size:16px;font-weight:600}header b::after{content:" — Excel";font-weight:400;opacity:.85}
+.xfx{display:flex;align-items:center;gap:0;background:#fff;border-bottom:1px solid #C6C6C6;font-size:13px}
+.xfx .nb2{width:70px;padding:4px 8px;border-right:1px solid #C6C6C6;color:#333}.xfx .fx{padding:4px 10px;color:#777;font-style:italic;border-right:1px solid #C6C6C6}.xfx .fv{padding:4px 10px;color:#222;flex:1}
+.wrap{background:#fff;padding:8px 10px 20px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;gap:0;background:#F0F0F0;border-top:1px solid #C6C6C6;padding:0 0 0 8px;justify-content:flex-start}
+.tabs button{flex:none;border-radius:0;border:0;border-right:1px solid #C6C6C6;background:#F0F0F0;color:#444;font-weight:400;padding:9px 18px;font-size:13px}
+.tabs button.on{background:#fff;color:#217346;font-weight:700;border-bottom:3px solid #217346;border-color:#C6C6C6}
+.gw{border-radius:0;border:1px solid #C6C6C6}
+.gt2{font-size:12.5px;border-collapse:collapse}
+.gt2 th{background:#F3F3F3;color:#333;font-weight:600;border:1px solid #C6C6C6;padding:5px}
+.gt2 td{border:1px solid #D4D4D4;padding:0}
+.gt2 select,.gt2 td.u select,.gt2 td.n select,.gt2 td select{border:0!important;border-radius:0!important;background:transparent!important;font-family:inherit;width:100%;padding:5px 4px!important}
+td.cT{background:#C6EFCE!important;color:#006100!important}td.cT select{color:#006100!important}
+td.cD{background:#FFC7CE!important}td.cD select{background:#FFC7CE!important;color:#9C0006!important}
+.gt2 td.n{background:#fff}
+.tt td{background:#F3F3F3!important;border:1px solid #C6C6C6!important;padding:5px!important;color:#222}td.ok{color:#006100!important;background:#C6EFCE!important}td.ko{color:#9C0006!important;background:#FFC7CE!important}
+.al{border-radius:0;border-left:4px solid #217346}.al.y{background:#FFEB9C;color:#9C5700;border-left-color:#BF8F00}.al.g{background:#C6EFCE;color:#006100}
+.lst>div,.chips span,.gc,.tb,.est,.pc{border-radius:0!important}
+.chips span{border-color:#C6C6C6}.chips span.x{background:#FFEB9C;color:#9C5700}
+.sec{color:#217346}
+
+.xrib{display:flex;gap:2px;background:#217346;padding:0 10px;font-size:12.5px}.xrib span{color:#fff;padding:5px 12px;opacity:.9}.xrib span.on{background:#fff;color:#217346;font-weight:600;opacity:1}
+header{background:#217346;padding:6px 14px 4px}header small{font-size:12px}
+.gt2 tr.xl th{background:#E6E6E6;color:#555;font-weight:400;font-size:11.5px;padding:2px;text-align:center}
+.gt2 th.xr,.gt2 td.xr{background:#E6E6E6!important;color:#555;font-weight:400;font-size:11.5px;text-align:center;width:34px;min-width:34px;padding:0 4px!important;border:1px solid #C6C6C6;position:sticky;left:0;z-index:1}
+.gt2 td.n{position:static}
+.gt2 select{text-align:left!important;font-weight:400!important;color:#222!important;appearance:none;-webkit-appearance:none;background-image:none}
+.gt2 td.u select,.gt2 td.n select{font-weight:400!important;color:#222!important}
+td.cT select,td.cD select{text-align:center!important}
+.gt2 th{text-align:left}.gt2 tr.xl th{text-align:center}
+.gt2 tr:hover td:not(.xr){outline:0}.gt2 td:focus-within{outline:2px solid #217346;outline-offset:-2px}
+.al{font-weight:400;border-left-width:3px}
+/* hoja Programa estilo Excel */
+.pt{background:#fff!important;color:#222!important;font-family:Calibri,"Segoe UI",Arial}
+.pth{background:#fff!important;color:#222!important;font-size:18px!important;font-weight:700!important;text-align:left!important;border:1px solid #D4D4D4;padding:6px 10px!important}.pth small{color:#555!important;font-weight:400!important}
+.pmeta{background:#fff!important;border:1px solid #D4D4D4;border-top:0;font-weight:400!important}
+.psec{background:#F3F3F3!important;color:#222!important;font-weight:700!important;border:1px solid #D4D4D4;font-size:13px!important}
+.ptb th{background:#F3F3F3!important;color:#222!important;border:1px solid #C6C6C6;font-weight:600}
+.ptb td{border:1px solid #D4D4D4!important;font-weight:400!important}td.gL{background:#fff!important;color:#222!important;font-size:14px!important;font-weight:700!important}
+.ptb select{border:0!important;background:transparent!important;color:#222!important;font-weight:400!important}
+.days button{border-radius:0;border:1px solid #C6C6C6;font-weight:400}.days button.on{background:#217346;border-color:#217346}
+.gc,.tb{border:1px solid #C6C6C6!important}.gt{color:#222!important}.tb th{background:#F3F3F3!important;color:#222!important}.tb .dh td{background:#E6E6E6!important;color:#222!important}
+.foot button{border-radius:0;background:#217346}
+.gt2.rd td{padding:5px 6px}.gt2.rd td.rt{font-size:16px;font-weight:700;color:#222}.gt2.rd td.rs{color:#9C0006;background:#FFF2F2}.gt2.rd select{min-width:0!important;border:0!important;background:transparent!important;color:#222!important;font-weight:400!important;font-size:12.5px!important}.gt2.rd td.cT,.gt2.rd td.cD{text-align:center}.gt2 select{appearance:auto!important;-webkit-appearance:menulist!important;cursor:pointer;background-image:none}
+.gt2 td:has(select){position:relative}.gt2 td:has(select):hover{outline:2px solid #217346;outline-offset:-2px}</style></head><body>
+<header><div><b>Rotativo Estibas</b><br><small id=sem></small></div><span id=st>…</span></header>
+<div class=xrib><span class=on>Archivo</span><span>Inicio</span><span>Insertar</span><span>Diseño de página</span><span>Fórmulas</span><span>Datos</span><span>Revisar</span><span>Vista</span></div><div class=xfx><span class=nb2>A1</span><span class=fx>fx</span><span class=fv id=xfv>Rotativo de descanso · verde = trabaja · rojo = descansa</span></div><div class=wrap>
+<div class=tabs><button id=tA class=on>Armar</button><button id=tP>Programa</button><button id=tG>Por grupo</button><button id=tR>Por día</button></div>
+<div id=vA><div id=alerts></div><div class=lst hidden><div><div class=sec style="margin-top:0">✅ Ya tienen su descanso <span id=nya></span></div><div class=chips id=ya2></div></div><div><div class=sec style="margin-top:0">⏳ Faltan descansar <span id=nfa></span></div><div class=chips id=fa2></div></div></div><div class=gw id=grid></div><div id=per></div></div>
 <div id=vP hidden></div><div id=vG hidden></div><div id=vR hidden><div id=res></div>
 <div class=sec>✅ Ya tienen su descanso</div><div class=chips id=ya></div>
 <div class=sec>⏳ Faltan descansar</div><div class=chips id=falta></div>
@@ -75,7 +122,7 @@ const $=id=>document.getElementById(id);
 let grp="Kia A",vista="A",pdia=Math.min(Math.max((new Date().getDay()||7)-1,0),5);
 const FUN={A:["Valle Azul 3","M18/M01/M02","Arana/Kirra"],B:["Valle Azul 1","M11/M14/M02","CO/RO/AR/KR"],C:["Valle Azul 1","M11/M14/M02","CO/RO/AR/KR"],D:["Valle Azul 3","M18/M16/M01/M02","AR/RO/KR"],E:["Valle Azul 1","M11/M14/M02","CO/RO/AR/KR"],F:["Valle Azul 3","M18/M02","Arana/Kirra"]};
 const CEL={"YOBER CHAMAY":"982707154","JORGE LOPEZ":"930929193","OWEN NARVAEZ":"926639977","VALENTIN TOLEDO":"930200178","JOSBER CORDOVA":"906073459","DAVID CORONEL":"950034159","JHAN CHAMAY":"984763241","RONALD HERNANDEZ":"907461349","NIKIN ACEBEDO":"907888077","JHONATAN SABOGAL":"927156827","EYDER PAREDES":"993544688","IVAN FLORES":"922686996","CARLOS BLANCO":"960448201","ANGEL ROMAN":"993034139","LUIS GUSMAN FLORES":"921869347","LENNER MUÑOZ":"942668278","JOSE CRUZ":"924424670","HITLER RAMOS":"904213485","EYLIN CHAUPE":"986142077","HUGO VILLANUEVA":"913240839","MARIO ZUMARAN":"928320121","MARCELO TAPULLIMA":"936883714","LUIS JUAREZ":"","CRISTIANO ALFARO":"60572010"};
-const UNI={"Kia A":["TCI-843","LEYDER PAREDES"],"Kia B":["TAU-800","MILLER"],"Kia C":["TCX-842","DANIEL FASANANDO"],"Kia D":["TCA-816","DAVID SALVADOR"],"Kia E":["TEY-880","JHAN CASTILLO"],"Kia F":["THF-949","SAMUEL TANDAYPAN"],"Bandejero 1":["BSB-860","FARRO"],"Bandejero 2":["T9N-825","JESÚS"],"Lavadero":["TEB-876","JIMMY CHAVEZ"],"Retén 1":["CFT-845","MAICOL UCEDA"],"Retén 2":["CKD-827","JEANPIER BORJA"]};
+const UNI={"Kia A":["TCI-843","LEYDER PAREDES"],"Kia B":["TAU-800","MILLER"],"Kia C":["TCX-842","DANIEL FASANANDO"],"Kia D":["TCA-816","DAVID SALVADOR"],"Kia E":["BTL-775","PAUL GUEVARA"],"Kia F":["THF-949","SAMUEL TANDAYPAN"],"Bandejero 1":["BSB-860","FARRO"],"Bandejero 2":["T9N-825","JESÚS"],"Lavadero":["TEB-876","JIMMY CHAVEZ"],"Retén 1":["CFT-845","MAICOL UCEDA"],"Retén 2":["CKD-827","JEANPIER BORJA"]};
 function calc(i){const p=S.plan,rest={},cubre={},porQ={},cnt={};UNIDADES.forEach(u=>cnt[u]=0);
  BASE.forEach(([u,n])=>{const v=p[n][i];if(v==="D")(rest[u]=rest[u]||[]).push(n);else if(v==="T"){if(cnt[u]!==undefined)cnt[u]++}else if(cnt[v]!==undefined)cnt[v]++});
  BASE.forEach(([u,n])=>{const v=p[n][i];if(v!=="T"&&v!=="D"){const x=(rest[v]||[]).find(r=>!cubre[r]);if(x){cubre[x]=n;porQ[n]=x}}});
@@ -84,7 +131,7 @@ function libres(i,c){return BASE.filter(([u,n])=>{const v=S.plan[n][i];if(v==="D
  if(u==="Sobrante")return true;if(u.startsWith("Retén"))return c.cnt[u]>NEED(u);return false}).map(b=>b[1])}
 const PLACAS=["TCI-843","TAU-800","TCX-842","TCA-816","TEY-880","THF-949","BSB-860","T9N-825","TEB-876","CFT-845","CKD-827","BTL-775"];
 const NOM=u=>u.startsWith("Kia ")?"Grupo "+u.slice(4):u.startsWith("Bandejero")?"Bandejas "+u.slice(-1):u;
-const CHO={"TCI-843":"LEYDER PAREDES","TAU-800":"MILLER RODRÍGUEZ","TCX-842":"DANIEL FASANANDO","TCA-816":"DAVID SALVADOR","TEY-880":"JHAN CASTILLO","THF-949":"SAMUEL TANDAYPAN","BSB-860":"CARLOS FARRO","T9N-825":"JESÚS","TEB-876":"JIMMY CHÁVEZ","CFT-845":"MAICOL UCEDA","CKD-827":"JEANPIER BORJA","BTL-775":"ROMEL SÁNCHEZ"};
+const CHO={"TCI-843":"LEYDER PAREDES","TAU-800":"MILLER RODRÍGUEZ","TCX-842":"DANIEL FASANANDO","TCA-816":"DAVID SALVADOR","TEY-880":"JHAN CASTILLO","THF-949":"SAMUEL TANDAYPAN","BSB-860":"CARLOS FARRO","T9N-825":"JESÚS","TEB-876":"JIMMY CHÁVEZ","CFT-845":"MAICOL UCEDA","CKD-827":"JEANPIER BORJA","BTL-775":"PAUL GUEVARA"};
 const PLD=(u,i)=>(S.pdia&&S.pdia[i]&&S.pdia[i][u])||PL(u);
 const selPl=(u,i)=>`<select data-pp="${u}" data-pi=${i} style="font-weight:800;border:1px solid #BFD0E0;border-radius:6px;padding:4px;background:#fff;color:#123A5C">${PLACAS.map(x=>`<option ${x===PLD(u,i)?"selected":""}>${x}</option>`).join("")}</select>`;
 const PL=u=>(S.placa&&S.placa[u])||(UNI[u]?UNI[u][0]:"—");
@@ -107,13 +154,13 @@ function render(){aplicaU();const p=S.plan;$("sem").textContent="Semana "+semana
  const al=[];DIAS.forEach((d,i)=>{const k=calc(i),f=UNIDADES.filter(u=>k.cnt[u]<NEED(u));if(f.length)al.push(`${d}: falta en ${f.map(LB).join(", ")}`);if(k.desc!==4)al.push(`${d}: descansan ${k.desc}`)});
  const dob=BASE.filter(([,n])=>p[n].filter(v=>v==="D").length>1).map(b=>b[1]),sin=BASE.filter(([,n])=>!p[n].includes("D")).map(b=>b[1]);
  if(dob.length)al.push("Descansa 2 veces: "+dob.join(", "));if(sin.length)al.push("Falta descansar: "+sin.join(", "));
- $("alerts").innerHTML=al.length?`<div class="al y">⚠ ${al.join("<br>⚠ ")}</div>`:`<div class="al g">✔ Semana OK · 4 descansan cada día · todos tienen su día</div>`;
+ $("alerts").innerHTML=al.length?`<div class="al y">${al.join("<br>")}</div>`:`<div class="al g">Semana correcta: 4 descansan cada día y todos tienen su día</div>`;
  const cell=(n,i)=>{const v=p[n][i],t=v==="D"?"DESCANSA":"Trabaja";const ya=v!=="D"&&p[n].includes("D");
   return `<td class="${v==="D"?"cD":"cT"}"><select data-n="${n}" data-i=${i}>${OPTS.map(o=>`<option value="${o}" ${o===t?"selected":""} ${o==="DESCANSA"&&ya?"disabled":""}>${LB(o)}</option>`).join("")}</select></td>`};
  const tot=DIAS.map((_,i)=>calc(i));
- $("grid").innerHTML=`<table class=gt2><tr><th>Grupo</th><th>Placa</th><th>Estiba ▾</th>${["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"].map(d=>`<th>${d}</th>`).join("")}</tr>`+
-  BASE.map(([u,n])=>`<tr><td class=u><select data-u="${n}" style="font-weight:800;color:var(--pri);border:1px solid var(--bd);border-radius:6px;padding:4px;min-width:110px;background:var(--card)">${[...UNIDADES,"Sobrante"].map(o=>`<option value="${o}" ${o===u?"selected":""}>${NOM(o)}</option>`).join("")}</select></td><td>${UNI[u]?`<select data-p="${u}" style="min-width:96px;font-weight:700;border:1px solid var(--bd);border-radius:6px;padding:4px;background:var(--card);color:var(--tx)">${PLACAS.map(x=>`<option ${x===PL(u)?"selected":""}>${x}</option>`).join("")}</select>`:"—"}</td><td class=n><select data-e="${n}" style="font-weight:700;border:1px solid var(--bd);border-radius:6px;padding:4px;background:var(--card);color:var(--tx);min-width:190px">${BASE.map(b=>b[1]).sort().map(x=>`<option ${x===n?"selected":""}>${x}</option>`).join("")}</select></td>${DIAS.map((_,i)=>cell(n,i)).join("")}</tr>`).join("")+
-  `<tr class=tt><td colspan=3>Descansan (meta 4)</td>${tot.map(k=>`<td>${k.desc}</td>`).join("")}</tr><tr class=tt><td colspan=3>Trabajan</td>${tot.map(k=>`<td>${BASE.length-k.desc}</td>`).join("")}</tr><tr class=tt><td colspan=3>Alerta</td>${tot.map(k=>{const ok=k.desc===4&&!UNIDADES.some(u=>k.cnt[u]<NEED(u));return `<td class="${ok?"ok":"ko"}">${ok?"✔ OK":"⚠ revisar"}</td>`}).join("")}</tr></table>`;
+ $("grid").innerHTML=`<table class=gt2><tr class=xl><th class=xr></th>${"ABCDEFGHI".split("").map(c=>`<th>${c}</th>`).join("")}</tr><tr><th class=xr>1</th><th>Grupo</th><th>Placa</th><th>Estiba</th>${["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"].map(d=>`<th>${d}</th>`).join("")}</tr>`+
+  BASE.map(([u,n],ri)=>`<tr><td class=xr>${ri+2}</td><td class=u><select data-u="${n}" style="font-weight:800;color:var(--pri);border:1px solid var(--bd);border-radius:6px;padding:4px;min-width:110px;background:var(--card)">${[...UNIDADES,"Sobrante"].map(o=>`<option value="${o}" ${o===u?"selected":""}>${NOM(o)}</option>`).join("")}</select></td><td>${UNI[u]?`<select data-p="${u}" style="min-width:96px;font-weight:700;border:1px solid var(--bd);border-radius:6px;padding:4px;background:var(--card);color:var(--tx)">${PLACAS.map(x=>`<option ${x===PL(u)?"selected":""}>${x}</option>`).join("")}</select>`:"—"}</td><td class=n><select data-e="${n}" style="font-weight:700;border:1px solid var(--bd);border-radius:6px;padding:4px;background:var(--card);color:var(--tx);min-width:190px">${BASE.map(b=>b[1]).sort().map(x=>`<option ${x===n?"selected":""}>${x}</option>`).join("")}</select></td>${DIAS.map((_,i)=>cell(n,i)).join("")}</tr>`).join("")+
+  `<tr class=tt><td class=xr>${BASE.length+2}</td><td colspan=3>Descansan (meta 4)</td>${tot.map(k=>`<td>${k.desc}</td>`).join("")}</tr><tr class=tt><td class=xr>${BASE.length+3}</td><td colspan=3>Trabajan</td>${tot.map(k=>`<td>${BASE.length-k.desc}</td>`).join("")}</tr><tr class=tt><td class=xr>${BASE.length+4}</td><td colspan=3>Alerta</td>${tot.map(k=>{const ok=k.desc===4&&!UNIDADES.some(u=>k.cnt[u]<NEED(u));return `<td class="${ok?"ok":"ko"}">${ok?"✔ OK":"⚠ revisar"}</td>`}).join("")}</tr></table>`;
  {const k=calc(pdia),DLn=["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
  const mon=(()=>{const y=2026,j=new Date(Date.UTC(y,0,4)),d=(j.getUTCDay()||7);j.setUTCDate(j.getUTCDate()-d+1+(semana()-1)*7);return j})();
  const fd=new Date(mon);fd.setUTCDate(fd.getUTCDate()+pdia);const fecha=String(fd.getUTCDate()).padStart(2,"0")+"/"+String(fd.getUTCMonth()+1).padStart(2,"0")+"/"+fd.getUTCFullYear();
@@ -125,14 +172,13 @@ function render(){aplicaU();const p=S.plan;$("sem").textContent="Semana "+semana
  const AP=[["Bandejero 2","CAMIÓN","Valle Azul 1","BANDEJAS · Grupos B,C,E"],["Bandejero 1","KIA","Valle Azul 3","BANDEJAS · Grupos A,D,F"],["Lavadero","LAVADERO","—","Traslado de material entre fundos"],["Retén 1","RETÉN","Duna Azul","Apoyo a grupos · casetas y agua"],["Retén 2","RETÉN","Duna Azul","Apoyo a grupos"]];
  const ap=AP.map(([g,t,z,fn])=>{const pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"",q=quien(g);return `<tr><td><b>${t}</b></td><td>${pl}</td><td>${ch}</td><td>${[0,...(NEED(g)>1?[1]:[])].map(k=>est(q[k],g)).join(" ")}</td><td>${q.map(x=>CEL[x.n]||"—").join(" / ")}</td></tr>`}).join("");
  const des=BASE.filter(([,n])=>p[n][pdia]==="D").map(([,n])=>n);
+ {const UL=[...["A","B","C","D","E","F"].map(L=>["Kia "+L,"Unidad "+L,FUN[L][0]]),["Bandejero 2","Camión bandejas","Valle Azul 1"],["Bandejero 1","Kia bandejas","Valle Azul 3"],["Lavadero","Lavadero","Entre fundos"],["Retén 1","Retén 1","Duna Azul"],["Retén 2","Retén 2","Duna Azul"]];let nro=0;
+ const filas=UL.map(([g,nm,zn])=>{const q=quien(g),ns=NEED(g),pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"";return [...Array(ns)].map((_,k)=>{nro++;return `<tr><td class=xr>${nro+3}</td><td>${nro}</td><td>${k?"":nm}</td><td>${k?"":zn}</td><td>${k?"":pl}</td><td>${k?"":ch}</td><td>${est(q[k],g)}</td><td>${q[k]?CEL[q[k].n]||"":""}</td><td class="${q[k]?"cT":"cD"}">${q[k]?"Asignado":"Falta"}</td></tr>`}).join("")}).join("");
  $("vP").innerHTML=`<div class=days>${DIAS.map((d,i)=>`<button class="${i===pdia?"on":""}" data-pd=${i}>${d}</button>`).join("")}</div>
- <div class=gw><div class=pt><div class=pth>PROGRAMA DE TRANSPORTE Y ESTIBA<small>CAMPAÑA 2026 | ARÁNDANOS | CAMPO - ACOPIO</small></div>
- <div class=pmeta><span>AUXILIAR <b>Jerson Muñoz</b></span><span>FECHA <b>${fecha}</b></span><span><b>${DLn[pdia]}</b></span></div>
- <div class=psec>01 | PROGRAMACIÓN POR GRUPO</div>
- <table class=ptb><tr><th>GRUPO</th><th>FUNDO</th><th>PLACA</th><th>CHOFER</th><th>ESTIBA 1</th><th>CEL. 1</th><th>ESTIBA 2</th><th>CEL. 2</th><th>ESTADO</th></tr>${rows}</table>
- <div class=psec>02 | UNIDADES DE APOYO</div>
- <table class=ptb><tr><th>UNIDAD</th><th>PLACA</th><th>CHOFER</th><th>ESTIBA / PERSONAL DE APOYO</th><th>CELULAR ESTIBA</th></tr>${ap}</table>
- <div class=psec style="background:#D9454A">03 | DESCANSAN HOY: ${des.join(" · ")||"nadie"}</div><div class=psec style="background:#8A6200">🚚 UNIDADES QUE NO SALEN HOY: ${PLACAS.filter(x=>![...UNIDADES].some(u=>PLD(u,pdia)===x)).join(" · ")||"todas salen"}${(()=>{const us=UNIDADES.map(u=>PLD(u,pdia)),d=us.filter((x,k)=>us.indexOf(x)!==k);return d.length?" · ⚠ PLACA REPETIDA: "+[...new Set(d)].join(", "):""})()}</div></div></div>`;}
+ <div class=gw><table class="gt2 rd"><tr class=xl><th class=xr></th>${"ABCDEFGH".split("").map(c=>`<th>${c}</th>`).join("")}</tr>
+ <tr><td class=xr>1</td><td colspan=8 class=rt>Rol diario de estibas — ${DLn[pdia].charAt(0)+DLn[pdia].slice(1).toLowerCase()} ${fecha}</td></tr>
+ <tr><td class=xr>2</td><td colspan=8 class=rs>Descansan hoy: ${des.join(", ")||"nadie"} &nbsp;|&nbsp; Unidades sin salir: ${PLACAS.filter(x=>![...UNIDADES].some(u=>PLD(u,pdia)===x)).join(", ")||"ninguna"}</td></tr>
+ <tr><td class=xr>3</td><th>N°</th><th>Unidad</th><th>Zona</th><th>Placa</th><th>Conductor</th><th>Estiba</th><th>Celular</th><th>Estado</th></tr>${filas}</table></div>`;}}
  const DL=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
  $("vG").innerHTML=UNIDADES.map(g=>`<div class=gc><div class=gt>${g}</div>`+DIAS.map((d,i)=>{const k=calc(i);
   const van=BASE.filter(([u,n])=>(u===g&&p[n][i]==="T")||p[n][i]===g).map(([u,n])=>u===g?`<span class=w1>${n}</span>`:`<span class=w2>${n}<small> por ${k.porQ[n]||"?"}</small></span>`);
