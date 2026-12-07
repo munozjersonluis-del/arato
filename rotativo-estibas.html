@@ -173,12 +173,12 @@ function render(){aplicaU();const p=S.plan;$("sem").textContent="Semana "+semana
  const ap=AP.map(([g,t,z,fn])=>{const pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"",q=quien(g);return `<tr><td><b>${t}</b></td><td>${pl}</td><td>${ch}</td><td>${[0,...(NEED(g)>1?[1]:[])].map(k=>est(q[k],g)).join(" ")}</td><td>${q.map(x=>CEL[x.n]||"—").join(" / ")}</td></tr>`}).join("");
  const des=BASE.filter(([,n])=>p[n][pdia]==="D").map(([,n])=>n);
  {const UL=[...["A","B","C","D","E","F"].map(L=>["Kia "+L,"Unidad "+L,FUN[L][0]]),["Bandejero 2","Camión bandejas","Valle Azul 1"],["Bandejero 1","Kia bandejas","Valle Azul 3"],["Lavadero","Lavadero","Entre fundos"],["Retén 1","Retén 1","Duna Azul"],["Retén 2","Retén 2","Duna Azul"]];let nro=0;
- const filas=UL.map(([g,nm,zn])=>{const q=quien(g),ns=NEED(g),pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"";return [...Array(ns)].map((_,k)=>{nro++;return `<tr><td class=xr>${nro+3}</td><td>${nro}</td><td>${k?"":nm}</td><td>${k?"":zn}</td><td>${k?"":pl}</td><td>${k?"":ch}</td><td>${est(q[k],g)}</td><td>${q[k]?CEL[q[k].n]||"":""}</td><td class="${q[k]?"cT":"cD"}">${q[k]?"Asignado":"Falta"}</td></tr>`}).join("")}).join("");
+ const filas=UL.map(([g,nm,zn])=>{const q=quien(g),ns=NEED(g),pl=selPl(g,pdia),ch=CHO[PLD(g,pdia)]||"";return [...Array(ns)].map((_,k)=>{nro++;return `<tr><td class=xr>${nro+3}</td><td>${nro}</td><td>${k?"":nm}</td><td>${k?"":pl}</td><td>${k?"":ch}</td><td>${est(q[k],g)}</td><td>${q[k]?CEL[q[k].n]||"":""}</td><td class="${q[k]?"cT":"cD"}">${q[k]?"Asignado":"Falta"}</td></tr>`}).join("")}).join("");
  $("vP").innerHTML=`<div class=days>${DIAS.map((d,i)=>`<button class="${i===pdia?"on":""}" data-pd=${i}>${d}</button>`).join("")}</div>
- <div class=gw><table class="gt2 rd"><tr class=xl><th class=xr></th>${"ABCDEFGH".split("").map(c=>`<th>${c}</th>`).join("")}</tr>
- <tr><td class=xr>1</td><td colspan=8 class=rt>Rol diario de estibas — ${DLn[pdia].charAt(0)+DLn[pdia].slice(1).toLowerCase()} ${fecha}</td></tr>
- <tr><td class=xr>2</td><td colspan=8 class=rs>Descansan hoy: ${des.join(", ")||"nadie"} &nbsp;|&nbsp; Unidades sin salir: ${PLACAS.filter(x=>![...UNIDADES].some(u=>PLD(u,pdia)===x)).join(", ")||"ninguna"}</td></tr>
- <tr><td class=xr>3</td><th>N°</th><th>Unidad</th><th>Zona</th><th>Placa</th><th>Conductor</th><th>Estiba</th><th>Celular</th><th>Estado</th></tr>${filas}</table></div>`;}}
+ <div class=gw><table class="gt2 rd"><tr class=xl><th class=xr></th>${"ABCDEFG".split("").map(c=>`<th>${c}</th>`).join("")}</tr>
+ <tr><td class=xr>1</td><td colspan=7 class=rt>Rol diario de estibas — ${DLn[pdia].charAt(0)+DLn[pdia].slice(1).toLowerCase()} ${fecha}</td></tr>
+ <tr><td class=xr>2</td><td colspan=7 class=rs>Descansan hoy: ${des.join(", ")||"nadie"} &nbsp;|&nbsp; Unidades sin salir: ${PLACAS.filter(x=>![...UNIDADES].some(u=>PLD(u,pdia)===x)).join(", ")||"ninguna"}</td></tr>
+ <tr><td class=xr>3</td><th>N°</th><th>Unidad</th><th>Placa</th><th>Conductor</th><th>Estiba</th><th>Celular</th><th>Estado</th></tr>${filas}</table></div>`;}}
  const DL=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
  $("vG").innerHTML=UNIDADES.map(g=>`<div class=gc><div class=gt>${g}</div>`+DIAS.map((d,i)=>{const k=calc(i);
   const van=BASE.filter(([u,n])=>(u===g&&p[n][i]==="T")||p[n][i]===g).map(([u,n])=>u===g?`<span class=w1>${n}</span>`:`<span class=w2>${n}<small> por ${k.porQ[n]||"?"}</small></span>`);
